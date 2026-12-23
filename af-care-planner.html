@@ -359,7 +359,7 @@
 <!-- </bedside-support> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
   color-scheme: light;
@@ -648,6 +648,107 @@ table.dose tr.pick td{background:var(--acc-wash)}
 .zf-all:hover{opacity:1}
 @media print{.zf-all{display:none!important}.zf-head::after{display:none}}
 </style>
+<style id="bedside-skin">
+/* The shared look of the MED Library apps (Bronchodilator Guide tokens): slate neutrals, indigo for whatever is switched on,
+   one typeface, soft tinted headers. It comes last, so it wins over the older colours above. */
+:root{
+  --ground:#f1f5f9; --surface:#ffffff; --surface-2:#f8fafc; --surface-3:#e2e8f0;
+  --ink:#1e293b; --ink-2:#475569; --ink-3:#5b6b80;
+  --rule:#e2e8f0; --rule-2:#cbd5e1;
+  --on:#4f46e5; --acc:#4f46e5; --acc-wash:#eef2ff; --acc-line:#c7d2fe; --on-accent:#ffffff;
+  --good:#047857; --good-wash:#ecfdf5; --good-line:#a7f3d0;
+  --warn:#b45309; --warn-wash:#fffbeb; --warn-line:#fde68a;
+  --bad:#be123c;  --bad-wash:#fff1f2;  --bad-line:#fecdd3;
+  --c-c:#0e7490; --c-a:#be123c; --c-r:#6d28d9; --c-e:#047857; --c-w:#b45309; --c-g:#1d4ed8; --c-s:#475569;
+  --zc-blue:#4338ca; --zc-green:#047857; --zc-red:#be123c; --zc-amber:#b45309; --zc-teal:#0369a1; --zc-violet:#6d28d9; --zc-on:#ffffff;
+  --shadow:0 0 2px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.14);
+  --sans:"IBM Plex Sans","IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:var(--sans); --cond:var(--sans);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+  --ground:#0b1220; --surface:#151f32; --surface-2:#101a2b; --surface-3:#24324a;
+  --ink:#f1f5f9; --ink-2:#cbd5e1; --ink-3:#94a3b8;
+  --rule:#263449; --rule-2:#33435c;
+  --acc:#a5b4fc; --acc-wash:rgba(99,102,241,.14); --acc-line:rgba(99,102,241,.4); --on-accent:#0b1220; --caution:#fcd34d;
+  --good:#6ee7b7; --good-wash:rgba(16,185,129,.12); --good-line:rgba(16,185,129,.35);
+  --warn:#fcd34d; --warn-wash:rgba(245,158,11,.12); --warn-line:rgba(245,158,11,.35);
+  --bad:#fda4af;  --bad-wash:rgba(244,63,94,.12);  --bad-line:rgba(244,63,94,.35);
+  --c-c:#67e8f9; --c-a:#fda4af; --c-r:#c4b5fd; --c-e:#6ee7b7; --c-w:#fcd34d; --c-g:#93c5fd; --c-s:#cbd5e1;
+  --zc-blue:#a5b4fc; --zc-green:#6ee7b7; --zc-red:#fda4af; --zc-amber:#fcd34d; --zc-teal:#7dd3fc; --zc-violet:#c4b5fd; --zc-on:#0b1220;
+  --shadow:0 1px 2px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0b1220; --surface:#151f32; --surface-2:#101a2b; --surface-3:#24324a;
+  --ink:#f1f5f9; --ink-2:#cbd5e1; --ink-3:#94a3b8;
+  --rule:#263449; --rule-2:#33435c;
+  --acc:#a5b4fc; --acc-wash:rgba(99,102,241,.14); --acc-line:rgba(99,102,241,.4); --on-accent:#0b1220; --caution:#fcd34d;
+  --good:#6ee7b7; --good-wash:rgba(16,185,129,.12); --good-line:rgba(16,185,129,.35);
+  --warn:#fcd34d; --warn-wash:rgba(245,158,11,.12); --warn-line:rgba(245,158,11,.35);
+  --bad:#fda4af;  --bad-wash:rgba(244,63,94,.12);  --bad-line:rgba(244,63,94,.35);
+  --c-c:#67e8f9; --c-a:#fda4af; --c-r:#c4b5fd; --c-e:#6ee7b7; --c-w:#fcd34d; --c-g:#93c5fd; --c-s:#cbd5e1;
+  --zc-blue:#a5b4fc; --zc-green:#6ee7b7; --zc-red:#fda4af; --zc-amber:#fcd34d; --zc-teal:#7dd3fc; --zc-violet:#c4b5fd; --zc-on:#0b1220;
+  --shadow:0 1px 2px rgba(0,0,0,.45);
+}
+:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+button{transition:background-color .15s,border-color .15s,color .15s,filter .1s}
+button:active:not(:disabled){filter:brightness(.93)}
+/* Header: title, pills on the right, then who made it and the disclaimer line */
+.top{background:none;border:0;gap:8px;padding:14px 20px 0;max-width:1500px;margin:0 auto}
+.top>div:first-child{flex:1 1 0;min-width:0}
+.top>.sp{display:none}
+.top h1{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:26px;font-weight:800;letter-spacing:0}
+.top .sub{font-size:13px;margin-top:2px;max-width:90ch}
+.top>.by{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 14px;margin:0;font-size:13px;font-weight:600;line-height:1.5}
+.by span{color:var(--acc)} .by b{font-weight:inherit;color:var(--caution,#b45309)}
+.top .zth,.zcl-ver,.ver,.zf-all,.top .btn{min-height:36px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);color:var(--ink-2);box-shadow:var(--shadow);font:700 12px/1.2 var(--sans);opacity:1}
+.top .zth{width:36px;height:36px;padding:0}
+.zcl-ver,.ver{min-height:26px;display:inline-flex;align-items:center;gap:6px;padding:0 9px;margin:0;font-size:11px}
+.zcl-ver::before,.ver::before{content:"";width:6px;height:6px;border-radius:50%;background:#10b981}
+.zcl-ver:hover,.ver:hover,.zf-all:hover,.top .zth:hover{background:var(--surface-2);border-color:var(--rule);color:var(--ink)}
+.zf-all,.top .btn{padding:0 13px}
+.top .btn.new{background:var(--acc-wash);border-color:var(--acc-line);color:var(--acc)}
+/* Controls */
+.btn{border-radius:8px;border-color:var(--rule);box-shadow:var(--shadow);font-weight:600}
+.btn.new{background:var(--acc-wash);border-color:var(--acc-line);color:var(--acc)}
+.btn.new:hover{background:var(--acc-wash);filter:brightness(.97)}
+.btn.pri,.top .btn.pri,.seg input:checked+span,.mtabs button.on,.dsseg button[aria-pressed="true"]{background:var(--on);border-color:var(--on);color:#fff}
+.seg input:checked+span{font-weight:700}
+.seg,textarea,.fld input,.fld select,.medrow select,.medrow input{border-radius:8px}
+.ck span{border-color:var(--rule)}
+.ck input:checked+span{background:var(--acc-wash);border-color:var(--acc-line);color:var(--acc);font-weight:600}
+.ck.danger input:checked+span{background:var(--bad-wash);border-color:var(--bad-line);color:var(--bad)}
+/* Panels: a soft tint in the header, no thick edge */
+.card,.sec,.tile,details.ref{border-radius:12px}
+.card[data-zk],.card{border-left:1px solid color-mix(in srgb,var(--zk,var(--k)) 28%,var(--rule));border-color:color-mix(in srgb,var(--zk,var(--k)) 28%,var(--rule))}
+.sec[data-zk],.sec,details.ref{border-left:1px solid color-mix(in srgb,var(--zk,var(--k)) 28%,var(--rule));border-color:color-mix(in srgb,var(--zk,var(--k)) 28%,var(--rule))}
+.card>h2,.card[data-zk]>h2{font:700 14px/1.3 var(--sans);letter-spacing:0;text-transform:none;background:color-mix(in srgb,var(--zk,var(--k)) 8%,var(--surface));border-bottom-color:color-mix(in srgb,var(--zk,var(--k)) 28%,var(--rule));color:var(--zk,var(--k))}
+:root .card>h2 .n,:root[data-theme] .card>h2 .n,:root:not([data-theme]) .card>h2 .n{background:color-mix(in srgb,var(--zk,var(--k)) 14%,var(--surface));color:inherit;border-radius:6px;padding:3px 6px;font-weight:700}
+.sec[data-zk]>header,.sec>header{background:color-mix(in srgb,var(--zk,var(--k)) 8%,var(--surface))}
+.sec>header h3{font-weight:700}
+.sec h4,.tile .k,.sugg .k,.dl span,.crg .rl,table.dose th,table.ref th,.st{letter-spacing:0;text-transform:none}
+.sec h4,.sec[data-zk] h4{font-weight:700;color:var(--zk,var(--ink));padding-left:0;border-left:0}
+.alert,.sugg{border-left-width:1px;border-radius:10px}
+.ag,.dsc{border-top:1px solid color-mix(in srgb,var(--dk,var(--rule-2)) 40%,var(--rule))}
+.zcl-item h5,.cl-item h5,.tl .ev i{letter-spacing:0;text-transform:none}
+.tile,.tile.good,.tile.warn,.tile.bad{border-top-width:1px}
+.tile:not(.good):not(.warn):not(.bad){border-color:var(--rule);background:var(--surface)}
+.tile.warn{border-color:var(--warn-line)} .tile.bad{border-color:var(--bad-line)}
+.tile .v{font-weight:800}
+.mtabs button{border-radius:10px;font-weight:700}
+.zcl-x,.xbtn{width:44px;height:44px}
+.zcl-modal,.modal{background:rgba(15,23,42,.7)}
+@media (max-width:640px){
+  .top{padding:10px 16px 0;gap:6px 8px}
+  .top h1{font-size:18px;gap:2px 5px}
+  .zcl-ver,.ver{padding:0 7px;gap:4px}
+  .top .sub{display:none} /* the guideline is named under the plan */
+  .top>.zth{order:1} .top>.bd-pair{order:1}
+  .top>.by{order:2;font-size:12px}
+  .top>.btn,.top>.zf-all{order:3}
+}
+</style>
 </head>
 <body>
 <div class="top">
@@ -656,6 +757,7 @@ table.dose tr.pick td{background:var(--acc-wash)}
     <div class="sub">History + key features → etiology work-up, rate/rhythm plan with doses, and anticoagulation by CHA₂DS₂-VA / HAS-BLED · ESC 2024 AF guideline</div>
   </div>
   <div class="sp"></div>
+  <p class="by"><span>Made by Warodom Phaenthong, M.D.</span><b>Decision support only, not a substitute for clinical judgement</b></p>
   <button type="button" class="btn new" data-new>+ New case</button>
   <div class="seg-theme" role="group" aria-label="Theme">
     <button data-theme-set="light">Light</button><button data-theme-set="auto" class="on">Auto</button><button data-theme-set="dark">Dark</button>
